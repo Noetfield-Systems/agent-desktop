@@ -148,13 +148,13 @@ Current status for this capability:
 
 | State | Status |
 |---|---|
-| Source documented | <span>PASS</span> — repositories and contracts have been inspected. |
-| Configured | <span>BLOCKED</span> — no source-owner approved host/connector configuration was evidenced. |
-| Connectivity verified | <span>BLOCKED</span> — no local stdio or supported remote host connection was run. |
-| Scope verified | <span>BLOCKED</span> — no native identity, tenant/project grant, or desktop tool allowlist was read back. |
-| Request accepted | <span>NOT_APPLICABLE</span> — no live request was sent through a commissioned edge. |
-| Runtime verified | <span>BLOCKED</span> — no execution receipt exists. |
-| Independently verified | <span>BLOCKED</span> — no separate outcome verifier receipt exists. |
+| Source documented | PASS — repositories and contracts have been inspected. |
+| Configured | BLOCKED — no source-owner approved host/connector configuration was evidenced. |
+| Connectivity verified | BLOCKED — no local stdio or supported remote host connection was run. |
+| Scope verified | BLOCKED — no native identity, tenant/project grant, or desktop tool allowlist was read back. |
+| Request accepted | NOT_APPLICABLE — no live request was sent through a commissioned edge. |
+| Runtime verified | BLOCKED — no execution receipt exists. |
+| Independently verified | BLOCKED — no separate outcome verifier receipt exists. |
 
 Do not promote a state because this document, a local config sample, or a PR exists.
 

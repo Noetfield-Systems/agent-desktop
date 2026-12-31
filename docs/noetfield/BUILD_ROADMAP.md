@@ -85,26 +85,30 @@ Tasks:
 - A maintainer can reproduce the branch and release verification procedure.
 - The fork synchronization and security ownership are explicit.
 
-### Phase 1 — Integrate the existing MCP runtime with AGENT0
+### Phase 1 — Commission the native desktop execution path
 
-**Status:** Specified in [AGENT0 runtime contract](AGENT0_RUNTIME_CONTRACT.md); implementation belongs primarily in the AGENT0 orchestration repository.
+**Status:** Architecture documented; runtime integration is blocked pending a source-owner decision and a verified interactive-host execution route.
 
 Tasks:
 
-- Run the existing `agent-desktop mcp` server over stdio.
-- Give every worker its own MCP process and session/snapshot store.
-- Bind every desktop call and ref to the worker's session for the full observe-act-verify cycle.
-- Keep the server headless by default. Do not start it with global `--headed` as a recovery shortcut.
-- Use the MCP `--read-only` mode for workers that only need observation.
-- Add an explicit escalation path for permission prompts and physical/visible actions.
-- Close the worker session and process on completion, cancellation, or unrecoverable failure.
+- Keep agent-desktop as the local native CLI/MCP server and source owner for desktop mechanics.
+- Ask the native execution owner to verify whether an AgentOS/Runway worker can run on the same interactive OS session as the target desktop and spawn a local stdio MCP server.
+- If that path is supported, implement the process/session lifecycle in the native runtime owner repository, not in AGENT0.
+- If that path is not supported, commission a separately scoped host-bridge design. Do not add a network listener or expose desktop controls until authentication, consent, tool permissions, audit, tenant isolation, revocation, and independent verification have been reviewed.
+- Ask MCP Foundry's owner to decide whether this capability belongs in a new local-host connector, a supported remote host bridge, or a different native tool route. The current external-MCP importer is not compatible with local stdio or external write tools.
+- Keep AGENT0 limited to mission-scoped contract references, approved task boundaries, and evidence/reconciliation links.
+- Require one process/session per worker, headless default, read-only separation, explicit permission escalation, and cleanup by the native execution owner.
+- Prove the full path with a single real desktop worker before multi-worker rollout.
 
 **Exit criteria:**
 
-- Two workers can observe independent apps without sharing refs or snapshot stores.
+- The exact native host/runtime that can reach the interactive desktop is identified and verified.
+- The process, session, worker identity, permission, and evidence owners are recorded in source-owner contracts.
+- Two authorized workers can observe isolated sessions without sharing refs or snapshot stores.
 - A worker cannot act on a ref produced by another worker's session.
-- A failed or cancelled worker releases its session cleanly.
+- A failed or cancelled worker releases its process/session cleanly.
 - Mutating actions are independently verified before the mission reports success.
+- The live integration status reaches the appropriate source-owner evidence gate; documentation alone is not called a runtime connection.
 
 ### Phase 2 — Enforce safe desktop operation
 

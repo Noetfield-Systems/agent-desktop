@@ -11,6 +11,10 @@ Computer use for AI agents: see and operate desktop apps on macOS, Windows, and 
 
 agent-desktop gives an AI agent computer use without screenshots or pixel matching. It reads the accessibility tree of a desktop app and returns it as JSON, with a ref for every element the agent can act on. The agent clicks or types on a ref, reads the UI again to check the result, and repeats. The loop lives in your agent; agent-desktop has no model inside. It ships as a CLI and a C library.
 
+## Noetfield fork
+
+This repository is maintained by Noetfield Systems as a fork of [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop). The upstream implementation, Apache-2.0 license, and required notices are preserved. Noetfield's adoption plan and AGENT0 integration contract are documented in the [build roadmap](docs/noetfield/BUILD_ROADMAP.md) and [runtime contract](docs/noetfield/AGENT0_RUNTIME_CONTRACT.md).
+
 Snapshots, clipboard reads, screenshots, command output, and debug artifacts can contain private desktop content. Keep them out of public logs and uploads.
 
 ## Install

@@ -10,9 +10,21 @@ This document defines how AGENT0 workers should invoke the existing agent-deskto
 
 Do not embed an LLM, browser DOM automation, or mission scheduler in agent-desktop.
 
-## Server configuration
+## Integration ownership and current compatibility
 
-The supported transport is MCP over stdio. The basic server command is:
+This section describes the intended Noetfield use of this runtime. It does not transfer ownership of a worker, MCP server, scheduler, lease, or dispatch path to AGENT0.
+
+- **agent-desktop** owns native desktop mechanics, its local CLI/MCP server, platform adapters, and the command/result contract.
+- **MCP Foundry** owns Noetfield's connector catalog, external MCP configuration, scoped tool selection, and provider connection evidence.
+- **Company OS / Governor-NAC / native AgentOS / Runway** own permitted work admission, native identity and assignment, job execution, worker lifecycle, and receipts.
+- **AGENT0** owns mission prompt coordination, approved scope references, report/evidence links, and reconciliation. It does not host an MCP server, launch workers, create leases, or become the desktop execution runtime.
+- **Founder and native source owners** retain task authority, permission decisions, source-code, CI, and release ownership.
+
+The current MCP Foundry external-MCP engine does not directly accept this server: it supports remote HTTPS Streamable HTTP only, does not launch local `stdio` processes, and only imports provider-declared read-only external tools. agent-desktop currently exposes MCP over local `stdio` and includes state-changing desktop actions. A direct Foundry import is therefore **not implemented or compatible at this audit**.
+
+Do not expose a desktop-control HTTP endpoint, tunnel, public listener, or unrestricted remote debugging port as a workaround. A future remote-host design needs a separately reviewed, authenticated, user-consented host bridge and an owner-approved write-capability model. Until then, use the stdio server only from an already-authorized MCP host that runs on the same interactive OS session as the target desktop, where that host/runtime explicitly supports local stdio servers.
+
+The basic local MCP-host configuration is:
 
 ```json
 {
@@ -25,19 +37,21 @@ The supported transport is MCP over stdio. The basic server command is:
 }
 ```
 
-Keep this server headless. Do not add `--headed` globally. A server started with global headed permission expands the input paths available to every tool call in that server process.
+This is a **local MCP-client configuration example**, not an AGENT0 or MCP Foundry configuration. Keep the server headless. Do not add `--headed` globally. A server started with global headed permission expands the input paths available to every tool call in that server process.
 
-Use `--read-only` for an observation-only worker. Do not use a read-only server for a worker that must mutate application state.
+Use `--read-only` for an observation-only worker. A worker that mutates state must receive a separately authorized, write-capable local runtime configuration. MCP tool discovery is not permission.
 
 ## Worker and session isolation
 
-**Start one MCP process per worker, and let that process own one session.** Do not multiplex independent workers through one session.
+The **native execution owner** must give every independently scheduled worker a separate MCP process and desktop session. AGENT0 records the contract and evidence references; it does not start or supervise these processes.
 
-1. The worker starts its own `agent-desktop mcp` process.
-2. The worker calls `desktop_session_start` and retains the resulting session identity for the lifetime of the task.
-3. All subsequent observations, actions, waits, and verification reads stay in that same worker process and session.
-4. The worker calls `desktop_session_end` during normal cleanup, then exits the MCP process.
-5. On cancellation or process failure, the orchestrator records the abandoned session and starts a fresh session before resuming. It does not reuse refs from the abandoned process.
+1. The authorized native runtime provisions the worker on a host that can reach the intended interactive desktop session.
+2. That runtime starts a dedicated `agent-desktop mcp` process and scopes it to one worker's lifetime.
+3. The worker calls `desktop_session_start` and retains the resulting session identity for the task.
+4. Observations, actions, waits, and verification reads stay in that process and session. Refs must never cross worker boundaries.
+5. The worker calls `desktop_session_end` during normal cleanup, then the native runtime exits the MCP process.
+6. On cancellation or process failure, the native runtime records the abandoned execution and provisions a fresh process/session before any resumption. It never reuses refs from the abandoned process.
+7. If several workers share one interactive desktop, their multi-step mutations must still be serialized. Separate sessions do not make simultaneous physical input safe or a multi-command workflow atomic.
 
 Refs are qualified by snapshot and belong to the session that created them. Never pass refs between workers. Give each worker an independent snapshot store so one worker cannot evict another worker's snapshots.
 

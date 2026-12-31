@@ -40,6 +40,17 @@ The following facts were observed on 2026-12-31:
 
 The fork currently mirrors upstream at its main revision; it should not be described as an independently implemented Noetfield product yet.
 
+## Fork-specific ownership gaps
+
+Several repository-facing paths still identify upstream as the maintainer:
+
+- `README.md` uses upstream repository and package badges and links to the upstream documentation site.
+- `CONTRIBUTING.md` tells contributors to clone the upstream repository and sends bug reports to upstream issue templates.
+- `SECURITY.md` directs vulnerability reports to upstream private reporting.
+- `npm/package.json` identifies the upstream repository and homepage, and keeps the unscoped `agent-desktop` package name.
+
+These references are not all wrong: upstream documentation, license attribution, and technical provenance should remain visible. The fork must, however, route contribution and vulnerability reports to the Noetfield owner once the appropriate GitHub settings are enabled. Do not change the package name or release metadata until the distribution decision is approved. GitHub Issues are currently disabled on this fork, and the available connection cannot change repository security or Actions settings.
+
 ## Decisions required before distribution
 
 Do not publish a Noetfield release until these decisions are recorded:

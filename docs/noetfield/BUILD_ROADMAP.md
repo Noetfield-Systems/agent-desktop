@@ -164,7 +164,7 @@ Tasks:
 
 Tasks:
 
-- Review upstream commits, issues, and pull requests on a scheduled cadence.
+- Review upstream commits, issues, and pull requests on a scheduled cadence; use the [upstream watchlist](UPSTREAM_WATCHLIST.md) as the dated starting triage, not as a permanent status report.
 - Sync security fixes promptly and batch routine synchronization into reviewable pull requests.
 - Do not copy an upstream pull request that is still in progress without first checking its status and patch.
 - Keep the Noetfield delta small and isolated from shared platform contracts.
